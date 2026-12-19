@@ -19,3 +19,32 @@ resource "aws_cloudfront_origin_access_control" "oac" {
   signing_behavior                  = "always"
   signing_protocol                  = "sigv4"
 }
+
+
+
+resource "aws_s3_bucket_policy" "allow_cf" {
+  bucket = aws_s3_bucket.first_bucket.id
+  policy = jsonencode({
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowCloudFront",
+      "Effect": "Allow",
+      "Principal": {
+        "AWS": "cloudfront.amazonaws.com"
+      },
+      "Action": [
+        "s3:GetObject",
+        "s3:ListBucket",
+      ],
+      "Resource": "${aws_s3_bucket.first_bucket.arn}/*"
+      Condition = {
+        StringEquals = {
+            "AWS:SourceArn" = aws_cloudfront_distribution.s3_distribution.arn
+        }
+      }
+    }
+  ]
+})
+}
+
