@@ -23,7 +23,12 @@ resource "aws_cloudfront_origin_access_control" "oac" {
 
 
 resource "aws_s3_bucket_policy" "allow_cf" {
+#implicit dependency
   bucket = aws_s3_bucket.first_bucket.id
+
+#explicit dependency
+  depends_on = [ aws_s3_bucket_public_access_block.block ]
+
   policy = jsonencode({
   "Version": "2012-10-17",
   "Statement": [
