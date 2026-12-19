@@ -53,15 +53,15 @@ resource "aws_s3_bucket_policy" "allow_cf" {
 })
 }
 
-resource "aws_s3_bucket_object" "object" {
+resource "aws_s3_object" "object" {
   
 
-  for_each = fileset("${path.module/www}", "**.*")
+  for_each = fileset("${path.module}/www", "**.*")
   bucket = aws_s3_bucket.first_bucket.id
   key    = each.value
-  source = "${path.module/www}/${each.value}"
+  source = "${path.module}/www/${each.value}"
 
-  etag = filemd5("${path.module/www}/${each.value}")
+  etag = filemd5("${path.module}/www/${each.value}")
 
   content_type = lookup({
     "html" = "text/html",
