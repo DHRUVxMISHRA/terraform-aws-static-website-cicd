@@ -1,9 +1,9 @@
-resource aws_s3_bucket "first_bucket" {
+resource aws_s3_bucket "website" {
 bucket = var.bucket_name
 }
 
 resource "aws_s3_bucket_public_access_block" "block" {
-  bucket = aws_s3_bucket.first_bucket.id
+  bucket = aws_s3_bucket.website.id
 
 # making the bucket private but by default it can be private also
   block_public_acls       = true
@@ -24,7 +24,7 @@ resource "aws_cloudfront_origin_access_control" "oac" {
 
 resource "aws_s3_bucket_policy" "allow_cf" {
 #implicit dependency
-  bucket = aws_s3_bucket.first_bucket.id
+  bucket = aws_s3_bucket.website.id
 
 #explicit dependency
   depends_on = [ aws_s3_bucket_public_access_block.block ]
@@ -41,7 +41,7 @@ resource "aws_s3_bucket_policy" "allow_cf" {
       "Action": [
         "s3:GetObject",
       ],
-      "Resource": "${aws_s3_bucket.first_bucket.arn}/*"
+      "Resource": "${aws_s3_bucket.website.arn}/*"
       Condition = {
         StringEquals = {
             "AWS:SourceArn" = aws_cloudfront_distribution.s3_distribution.arn
@@ -56,7 +56,7 @@ resource "aws_s3_object" "object" {
   
 
   for_each = fileset("${path.module}/www", "**.*")
-  bucket = aws_s3_bucket.first_bucket.id
+  bucket = aws_s3_bucket.website.id
   key    = each.value
   source = "${path.module}/www/${each.value}"
 
@@ -79,7 +79,7 @@ resource "aws_s3_object" "object" {
 
 resource "aws_cloudfront_distribution" "s3_distribution" {
   origin {
-    domain_name              = aws_s3_bucket.first_bucket.bucket_regional_domain_name
+    domain_name              = aws_s3_bucket.website.bucket_regional_domain_name
     origin_access_control_id = aws_cloudfront_origin_access_control.oac.id
     origin_id                = local.origin_id
   }
