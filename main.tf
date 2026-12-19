@@ -1,11 +1,11 @@
-resource aws_s3_bucket "website" {
-bucket_prefix  = var.bucket_prefix
+resource "aws_s3_bucket" "website" {
+  bucket_prefix = var.bucket_prefix
 }
 
 resource "aws_s3_bucket_public_access_block" "block" {
   bucket = aws_s3_bucket.website.id
 
-# making the bucket private but by default it can be private also
+  # making the bucket private but by default it can be private also
   block_public_acls       = true
   block_public_policy     = true
   ignore_public_acls      = true
@@ -23,42 +23,42 @@ resource "aws_cloudfront_origin_access_control" "oac" {
 
 
 resource "aws_s3_bucket_policy" "allow_cf" {
-#implicit dependency
+  #implicit dependency
   bucket = aws_s3_bucket.website.id
 
-#explicit dependency
-  depends_on = [ aws_s3_bucket_public_access_block.block ]
+  #explicit dependency
+  depends_on = [aws_s3_bucket_public_access_block.block]
 
   policy = jsonencode({
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Sid": "AllowCloudFront",
-      "Effect": "Allow",
-      "Principal": {
-        "Service": "cloudfront.amazonaws.com"
-      },
-      "Action": [
-        "s3:GetObject",
-      ],
-      "Resource": "${aws_s3_bucket.website.arn}/*"
-      Condition = {
-        StringEquals = {
+    "Version" : "2012-10-17",
+    "Statement" : [
+      {
+        "Sid" : "AllowCloudFront",
+        "Effect" : "Allow",
+        "Principal" : {
+          "Service" : "cloudfront.amazonaws.com"
+        },
+        "Action" : [
+          "s3:GetObject",
+        ],
+        "Resource" : "${aws_s3_bucket.website.arn}/*"
+        Condition = {
+          StringEquals = {
             "AWS:SourceArn" = aws_cloudfront_distribution.s3_distribution.arn
+          }
         }
       }
-    }
-  ]
-})
+    ]
+  })
 }
 
 resource "aws_s3_object" "object" {
-  
+
 
   for_each = fileset("${path.module}/www", "**.*")
-  bucket = aws_s3_bucket.website.id
-  key    = each.value
-  source = "${path.module}/www/${each.value}"
+  bucket   = aws_s3_bucket.website.id
+  key      = each.value
+  source   = "${path.module}/www/${each.value}"
 
   etag = filemd5("${path.module}/www/${each.value}")
 
@@ -106,9 +106,9 @@ resource "aws_cloudfront_distribution" "s3_distribution" {
     viewer_protocol_policy = "rediret-to-https"
 
     #time for data will be cached in edge location
-    min_ttl                = 0
-    default_ttl            = 3600
-    max_ttl                = 86400
+    min_ttl     = 0
+    default_ttl = 3600
+    max_ttl     = 86400
   }
 
   price_class = "PriceClass_100"
@@ -119,9 +119,9 @@ resource "aws_cloudfront_distribution" "s3_distribution" {
     }
   }
 
-  
+
 
   viewer_certificate {
-   cloudfront_default_certificate = true
+    cloudfront_default_certificate = true
   }
 }
