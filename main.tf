@@ -1,5 +1,5 @@
 resource aws_s3_bucket "website" {
-bucket = var.bucket_name
+bucket_prefix  = var.bucket_prefix
 }
 
 resource "aws_s3_bucket_public_access_block" "block" {
