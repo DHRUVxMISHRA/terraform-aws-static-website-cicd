@@ -13,3 +13,8 @@ output "s3_bucket_name" {
   value       = aws_s3_bucket.website.bucket
 
 }
+
+output "route53_nameservers" {
+    description = "Route 53 nameservers for the domain"
+    value = aws_route53_zone.website.nameservers
+}
