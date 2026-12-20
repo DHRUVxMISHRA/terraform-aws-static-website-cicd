@@ -15,6 +15,6 @@ output "s3_bucket_name" {
 }
 
 output "route53_nameservers" {
-    description = "Route 53 nameservers for the domain"
-    value = aws_route53_zone.website.nameservers
+  description = "Route 53 nameservers for the domain"
+  value       = aws_route53_zone.website.name_servers
 }
