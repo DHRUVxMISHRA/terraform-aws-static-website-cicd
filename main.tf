@@ -112,7 +112,9 @@ resource "aws_cloudfront_distribution" "s3_distribution" {
     # default_ttl = 3600
     # max_ttl     = 86400
 
-    cache_policy_id = data.aws_cloudfront_cache_policy.caching_optimized.id
+    cache_policy_id            = data.aws_cloudfront_cache_policy.caching_optimized.id
+    response_headers_policy_id = aws_cloudfront_response_headers_policy.security.id
+
   }
 
   price_class = "PriceClass_100"
