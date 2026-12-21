@@ -97,22 +97,22 @@ resource "aws_cloudfront_distribution" "s3_distribution" {
     cached_methods   = ["GET", "HEAD"]
     target_origin_id = local.origin_id
 
-    forwarded_values {
-      query_string = false
+    # forwarded_values {
+    #   query_string = false
 
-      cookies {
-        forward = "none"
-      }
-    }
+    #   cookies {
+    #     forward = "none"
+    #   }
+    # }
 
     viewer_protocol_policy = "redirect-to-https"
 
     #time for data will be cached in edge location
-    min_ttl     = 0
-    default_ttl = 3600
-    max_ttl     = 86400
+    # min_ttl     = 0
+    # default_ttl = 3600
+    # max_ttl     = 86400
 
-    response_headers_policy_id = aws_cloudfront_response_headers_policy.security.id
+    cache_policy_id = data.aws_cloudfront_cache_policy.caching_optimized.id
   }
 
   price_class = "PriceClass_100"
