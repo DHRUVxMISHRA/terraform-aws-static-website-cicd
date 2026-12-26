@@ -178,7 +178,7 @@ Before provisioning the infrastructure, ensure you have:
 
 - An AWS account.
 - AWS CLI installed and configured.
-- Terraform installed.
+- Terraform >= 1.10.0.
 - Git installed.
 - A GitHub repository.
 - A registered domain name with access to its DNS settings.
