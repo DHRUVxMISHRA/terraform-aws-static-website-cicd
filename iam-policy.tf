@@ -1,4 +1,4 @@
-resource "aws_iam_policy" "github_actions-deploy" {
+resource "aws_iam_policy" "github_actions_deploy" {
   name        = "github-action-deploy-policy"
   description = "Allow GitHub Actions to deploy the static website"
 
@@ -42,6 +42,6 @@ resource "aws_iam_policy" "github_actions-deploy" {
 
 resource "aws_iam_role_policy_attachment" "github_actions_deploy" {
   role       = aws_iam_role.github_actions.name
-  policy_arn = aws_iam_policy.github_actions-deploy.arn
+  policy_arn = aws_iam_policy.github_actions_deploy.arn
 
 }

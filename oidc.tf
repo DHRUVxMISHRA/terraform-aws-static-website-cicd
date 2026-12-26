@@ -8,7 +8,7 @@ resource "aws_iam_openid_connect_provider" "github" {
 
 resource "aws_iam_role" "github_actions" {
 
-  name = "github-action-deploy-role"
+  name = "github-actions-deploy-role"
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"

@@ -14,7 +14,7 @@ resource "aws_s3_bucket_public_access_block" "block" {
 
 resource "aws_cloudfront_origin_access_control" "oac" {
   name                              = "project-oac"
-  description                       = "Example Policy"
+  description                       = "OAC for private static website bucket"
   origin_access_control_origin_type = "s3"
   signing_behavior                  = "always"
   signing_protocol                  = "sigv4"
@@ -54,30 +54,6 @@ resource "aws_s3_bucket_policy" "allow_cf" {
   })
 }
 
-resource "aws_s3_object" "object" {
-
-
-  for_each = fileset("${path.module}/www", "**.*")
-  bucket   = aws_s3_bucket.website.id
-  key      = each.value
-  source   = "${path.module}/www/${each.value}"
-
-  etag = filemd5("${path.module}/www/${each.value}")
-
-  content_type = lookup({
-    "html" = "text/html",
-    "css"  = "text/css",
-    "js"   = "application/javascript",
-    "json" = "application/json",
-    "png"  = "image/png",
-    "jpg"  = "image/jpeg",
-    "jpeg" = "image/jpeg",
-    "gif"  = "image/gif",
-    "svg"  = "image/svg+xml",
-    "ico"  = "image/x-icon",
-    "txt"  = "text/plain"
-  }, split(".", each.value)[length(split(".", each.value)) - 1], "application/octet-stream")
-}
 
 resource "aws_cloudfront_distribution" "s3_distribution" {
   origin {
@@ -88,7 +64,7 @@ resource "aws_cloudfront_distribution" "s3_distribution" {
 
   enabled             = true
   is_ipv6_enabled     = true
-  comment             = "Some comment"
+  comment             = "Static website distribution for dhruvmishra.co.in"
   default_root_object = "index.html"
 
 
@@ -140,14 +116,14 @@ resource "aws_cloudfront_distribution" "s3_distribution" {
 
   custom_error_response {
     error_code            = 403
-    response_page_path    = "./error.html"
+    response_page_path    = "/error.html"
     response_code         = 404
     error_caching_min_ttl = 10
   }
 
   custom_error_response {
     error_code            = 404
-    response_page_path    = "./error.html"
+    response_page_path    = "/error.html"
     response_code         = 404
     error_caching_min_ttl = 10
   }
