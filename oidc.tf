@@ -26,8 +26,7 @@ resource "aws_iam_role" "github_actions" {
         Condition = {
           StringEquals = {
             "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
-
-            "token.actions.githubusercontent.com:sub" = "repo:DHRUVxMISHRA/terraform-aws-static-website-cicd:ref:refs/heads/main"
+            "token.actions.githubusercontent.com:sub" = "repo:DHRUVxMISHRA@168862941/terraform-aws-static-website-cicd@1510796157:ref:refs/heads/main"
           }
         }
       }
