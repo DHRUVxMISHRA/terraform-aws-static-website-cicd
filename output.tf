@@ -18,3 +18,9 @@ output "route53_nameservers" {
   description = "Route 53 nameservers for the domain"
   value       = aws_route53_zone.website.name_servers
 }
+
+output "github_actions_role_arn" {
+  description = "ARN of the GitHub Actions deployment IAM role"
+  value       = aws_iam_role.github_actions.arn
+
+}
