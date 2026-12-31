@@ -5,7 +5,7 @@ resource "aws_s3_bucket" "website" {
 resource "aws_s3_bucket_public_access_block" "block" {
   bucket = aws_s3_bucket.website.id
 
-  # making the bucket private but by default it can be private also
+  # Explicitly block all forms of public bucket access.
   block_public_acls       = true
   block_public_policy     = true
   ignore_public_acls      = true
