@@ -405,6 +405,10 @@ terraform output
 
 Before destroying the infrastructure, remove the website objects from the S3 bucket.
 
+Before destroying the Route 53 hosted zone, restore DNS delegation to Hostinger or another DNS provider if you want the domain to continue resolving. Otherwise, deleting the hosted zone while the domain still points to its nameservers can cause a DNS outage.
+
+The GitHub OIDC provider is account-level and may be shared by other IAM roles. Before removing it, verify that no other roles or projects depend on it. Do not delete it if it is shared.
+
 **1. Empty the website S3 bucket**
 
 Retrieve the bucket name:
